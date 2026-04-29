@@ -6,8 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LNF Admin</title>
-    <link rel="stylesheet" href="/lnf/css/style.css">
-    <style>
+<link rel="stylesheet" href="/lnf/css/style.css">
+<style>
         body { background: #f0f2f5; }
         nav {
             background: #1a1a2e;
@@ -82,14 +82,14 @@
 
 <nav>
     <span class="admin-brand">LNF Admin</span>
-    <a href="/lnf/admin.php">Dashboard</a>
-    <a href="/lnf/admin-items.php">Items</a>
-    <a href="/lnf/admin-claims.php">Claims</a>
-    <a href="/lnf/admin-users.php">Users</a>
-    <a href="/lnf/admin-categories.php">Categories</a>
+    <a href="/admin.php">Dashboard</a>
+    <a href="/admin-items.php">Items</a>
+    <a href="/admin-claims.php">Claims</a>
+    <a href="/admin-users.php">Users</a>
+    <a href="/admin-categories.php">Categories</a>
     <div class="nav-right">
-        <a href="/lnf/index.php">View Site</a>
-        <a href="/lnf/logout.php">Logout (<?= htmlspecialchars($_SESSION['full_name']) ?>)</a>
+        <a href="/index.php">View Site</a>
+        <a href="/logout.php">Logout (<?= htmlspecialchars($_SESSION['full_name']) ?>)</a>
     </div>
 </nav>
 

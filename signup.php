@@ -1,14 +1,13 @@
 <?php
 require_once 'config/db.php';
+require_once 'config/mail.php';
 session_start();
 
 $error   = '';
 $success = '';
-
 $categories = mysqli_query($conn, "SELECT * FROM categories ORDER BY name ASC");
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
     $student_number = trim($_POST['student_number']);
     $full_name      = trim($_POST['full_name']);
     $email          = trim($_POST['email']);
@@ -16,13 +15,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $confirm        = $_POST['confirm_password'];
 
     if (empty($student_number) || empty($full_name) || empty($email) || empty($password)) {
-        $error = 'All fields are required.';
-    } elseif (!str_ends_with($email, '@ueno.daiichi-koudai.ac.jp')) {
-        $error = 'You must use your university email (@ueno.daiichi-koudai.ac.jp).';
+        $error = '全ての項目を入力してください。';
+   // } elseif (!str_ends_with($email, '@ueno.daiichi-koudai.ac.jp')) {
+    //    $error = '大学メール（@ueno.daiichi-koudai.ac.jp）を使用してください。';
     } elseif ($password !== $confirm) {
-        $error = 'Passwords do not match.';
+        $error = 'パスワードが一致しません。';
     } elseif (strlen($password) < 8) {
-        $error = 'Password must be at least 8 characters.';
+        $error = 'パスワードは8文字以上にしてください。';
     } else {
         $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE student_number = ?");
         mysqli_stmt_bind_param($stmt, 's', $student_number);
@@ -30,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_store_result($stmt);
 
         if (mysqli_stmt_num_rows($stmt) > 0) {
-            $error = 'That student number is already registered.';
+            $error = 'この学籍番号はすでに登録されています。';
         } else {
             $stmt2 = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ?");
             mysqli_stmt_bind_param($stmt2, 's', $email);
@@ -38,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_store_result($stmt2);
 
             if (mysqli_stmt_num_rows($stmt2) > 0) {
-                $error = 'That email is already registered.';
+                $error = 'このメールアドレスはすでに登録されています。';
             } else {
                 $password_hash = password_hash($password, PASSWORD_DEFAULT);
                 $verify_token  = bin2hex(random_bytes(32));
@@ -51,12 +50,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if (mysqli_stmt_execute($stmt3)) {
                     $verify_link = "https://lnf.struggleage.com/verify.php?token=" . $verify_token;
-                    $message     = "Hi $full_name,\n\nClick below to verify:\n$verify_link";
-                    $headers     = "From: noreply@ueno.daiichi-koudai.ac.jp";
-                    mail($email, $subject, $message, $headers);
-                    $success = 'Account created! Check your email to verify your account.';
+                    $subject     = "【落とし物システム】メール認証";
+                    $message     = "こんにちは、{$full_name}さん\n\n以下のリンクをクリックしてアカウントを認証してください：\n\n{$verify_link}\n\nこのメールに心当たりがない場合は無視してください。\n\n第一工科大学 落とし物システム";
+                    sendMail($email, $subject, $message);
+                    $success = '登録完了！メールを確認して認証リンクをクリックしてください。';
                 } else {
-                    $error = 'Something went wrong. Please try again.';
+                    $error = 'エラーが発生しました。もう一度お試しください。';
                 }
             }
         }

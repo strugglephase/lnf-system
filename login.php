@@ -1,5 +1,4 @@
 <?php
-
 require_once 'config/db.php';
 session_start();
 
@@ -16,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password       = $_POST['password'];
 
     if (empty($student_number) || empty($password)) {
-        $error = 'All fields are required.';
+        $error = '全ての項目を入力してください。';
     } else {
 
         $stmt = mysqli_prepare($conn, "SELECT id, password_hash, verified, role, full_name FROM users WHERE student_number = ?");
@@ -26,11 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_fetch($stmt);
 
         if (!$id) {
-            $error = 'Student number not found.';
+            $error = '学籍番号が見つかりません。';
         } elseif (!password_verify($password, $password_hash)) {
-            $error = 'Incorrect password.';
+            $error = 'パスワードが正しくありません。';
         } elseif ($verified == 0) {
-            $error = 'Please verify your email before logging in.';
+            $error = 'ログインする前にメール認証を完了してください。';
         } else {
             $_SESSION['user_id']   = $id;
             $_SESSION['full_name'] = $full_name;
@@ -45,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
 require_once 'includes/header.php';
 ?>
 
@@ -70,6 +70,9 @@ require_once 'includes/header.php';
     </form>
 
     <p style="text-align:center; margin-top:16px; font-size:14px;">
+        <a href="forgot-password.php">パスワードをお忘れですか？</a>
+    </p>
+    <p style="text-align:center; font-size:14px;">
         アカウントをお持ちでない方は <a href="signup.php">新規登録</a>
     </p>
 </div>

@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>落とし物・忘れ物システム | 第一工科大学</title>
-    <link rel="stylesheet" href="/lnf/css/style.css">
-    <link rel="icon" type="image/x-icon" href="/lnf/favicon.ico">
+   <link rel="stylesheet" href="/lnf/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 <body>
 
