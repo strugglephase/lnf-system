@@ -1,0 +1,493 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    color: #007B7F;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ── Nav ── */
+nav {
+    background: #007B7F;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background 0.15s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    text-decoration: none;
+}
+
+nav .nav-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-right: 16px;
+    letter-spacing: 0.5px;
+}
+
+nav .nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+nav hr {
+    display: none;
+}
+
+/* ── Page wrapper ── */
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* ── Headings ── */
+h1, h2 {
+    color: #007B7F;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+h3 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 24px 0;
+}
+
+/* ── Buttons ── */
+button, .btn {
+    background: #007B7F;
+    color: white;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    font-family: inherit;
+}
+
+button:hover, .btn:hover {
+    background: #005f63;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.btn-danger {
+    background: #dc3545;
+}
+.btn-danger:hover {
+    background: #b02a37;
+}
+
+.btn-warning {
+    background: #d4a017;
+    color: white;
+}
+.btn-warning:hover {
+    background: #b38914;
+}
+
+.btn-info {
+    background: #17a2b8;
+}
+.btn-info:hover {
+    background: #117a8b;
+}
+
+.btn-success {
+    background: #28a745;
+}
+.btn-success:hover {
+    background: #1e7e34;
+}
+
+.btn-sm {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+.btn-accent {
+    background: #D4ED00;
+    color: #333;
+    font-weight: 600;
+}
+.btn-accent:hover {
+    background: #bcd100;
+    color: #333;
+}
+
+/* ── Forms ── */
+form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #444;
+    font-size: 14px;
+}
+
+form small {
+    font-weight: 400;
+    color: #888;
+    font-size: 12px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+    transition: border 0.15s, box-shadow 0.15s;
+    margin-bottom: 16px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #007B7F;
+    box-shadow: 0 0 0 3px rgba(0,123,127,0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ── Cards ── */
+.card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    transition: box-shadow 0.15s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* ── Item grid ── */
+.item-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.item-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    width: 280px;
+    overflow: hidden;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.item-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+.item-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.item-card-no-photo {
+    width: 100%;
+    height: 180px;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.item-card-body {
+    padding: 14px;
+}
+
+.item-card-body p {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.item-card-actions {
+    padding: 12px 14px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ── Badges ── */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-pinned {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-unclaimed {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+.badge-claimed {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.badge-returned {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* ── Alerts ── */
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* ── Tables ── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+table th {
+    background: #007B7F;
+    color: white;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:hover td {
+    background: #f9f9f9;
+}
+
+/* ── Footer ── */
+footer {
+    text-align: center;
+    padding: 24px;
+    color: #888;
+    font-size: 13px;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 48px;
+    background: white;
+}
+
+/* ── Auth pages ── */
+.auth-container {
+    max-width: 440px;
+    margin: 60px auto;
+    background: white;
+    border-radius: 12px;
+    padding: 36px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* ── Filter bar ── */
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 24px;
+    background: white;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.filter-bar input,
+.filter-bar select {
+    margin-bottom: 0;
+    width: auto;
+    flex: 1;
+    min-width: 160px;
+}
+
+/* ── Comment box ── */
+.comment {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.comment-meta {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.comment-meta strong {
+    color: #333;
+    font-size: 13px;
+}
+
+/* ── Hidden detail highlight ── */
+.hidden-detail-box {
+    background: #fff8e1;
+    border-left: 4px solid #ffc107;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.claimant-box {
+    background: #f0fff4;
+    border-left: 4px solid #28a745;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 16px;
+        gap: 4px;
+    }
+
+    .item-card {
+        width: 100%;
+    }
+
+    .auth-container {
+        margin: 20px 16px;
+        padding: 24px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+        width: 100%;
+    }
+}
+    table tr:hover td {
+    background: #f0fafa;
+    cursor: pointer;
+}
