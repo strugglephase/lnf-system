@@ -87,7 +87,7 @@ require_once 'includes/admin-header.php';
             <input type="hidden" name="category_id" value="<?= $editing ? $editing['id'] : '' ?>">
             <input type="text" name="name"
                    value="<?= $editing ? htmlspecialchars($editing['name']) : '' ?>"
-                   placeholder="Category name" required>
+                   required>
             <button type="submit" style="background:#28a745; color:white; padding:6px 16px; border:none; border-radius:4px; cursor:pointer;">
                 <?= $editing ? 'Save Changes' : 'Add Category' ?>
             </button>

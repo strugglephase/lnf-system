@@ -62,7 +62,7 @@ require_once 'includes/header.php';
     </p>
     <form method="POST">
         <label>Email</label>
-        <input type="email" name="email" placeholder="your-email.com" required>
+        <input type="email" name="email" required>
         <button type="submit" style="width:100%;">リセットリンクを送信</button>
     </form>
     <?php endif; ?>

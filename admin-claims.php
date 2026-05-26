@@ -71,7 +71,7 @@ require_once 'includes/admin-header.php';
 <h2>Manage Claims</h2>
 
 <form method="GET" style="margin-bottom:16px; display:flex; gap:10px;">
-    <input type="text" name="search" placeholder="Search claimant, student number, location..."
+    <input type="text" name="search"
            value="<?= htmlspecialchars($search) ?>">
     <select name="status">
         <option value="">All Status</option>

@@ -35,7 +35,7 @@ require_once 'includes/header.php';
 
 <div class="filter-bar">
     <form method="GET" style="display:flex; gap:10px; flex-wrap:wrap; width:100%; margin:0;">
-        <input type="text" name="search" placeholder="説明・場所で検索..."
+        <input type="text" name="search"
                value="<?= htmlspecialchars($search) ?>" style="margin:0;">
         <select name="category" style="margin:0;">
             <option value="">全カテゴリ</option>

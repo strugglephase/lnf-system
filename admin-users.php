@@ -55,7 +55,7 @@ require_once 'includes/admin-header.php';
 <h2>Manage Users</h2>
 
 <form method="GET" style="margin-bottom:16px; display:flex; gap:10px;">
-    <input type="text" name="search" placeholder="Search name, student number, email..."
+    <input type="text" name="search"
            value="<?= htmlspecialchars($search) ?>">
     <select name="role">
         <option value="">All Roles</option>

@@ -77,13 +77,13 @@ require_once 'includes/header.php';
 
     <form method="POST">
         <label>学籍番号 (Student Number)</label>
-        <input type="text" name="student_number" placeholder="例: 25TE424" required>
+        <input type="text" name="student_number" required>
 
         <label>氏名 (Full Name)</label>
         <input type="text" name="full_name" required>
 
         <label>Email</label>
-        <input type="email" name="email" placeholder="your-email.com" required>
+        <input type="email" name="email" required>
 
         <label>パスワード (Password)</label>
         <input type="password" name="password" required>

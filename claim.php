@@ -97,7 +97,6 @@ require_once 'includes/header.php';
             <form method="POST">
                 <label>この拾得物の隠れた特徴</label>
                 <textarea name="claimant_desc"
-                          placeholder="例: ケースの底に亀裂がある、内側にマジックで名前が書いてある..."
                           required></textarea>
                 <button type="submit" style="width:100%;" class="btn-success">申請する</button>
             </form>

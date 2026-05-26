@@ -111,7 +111,6 @@ require_once 'includes/header.php';
             <?php endif; ?>
             <form method="POST">
                 <textarea name="comment"
-                          placeholder="例: 3階のトイレ付近で見かけました..."
                           required maxlength="500"></textarea>
                 <button type="submit">コメントを投稿</button>
             </form>

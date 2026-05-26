@@ -86,16 +86,16 @@ require_once 'includes/header.php';
             </select>
 
             <label>発見場所 (Location Found)</label>
-            <input type="text" name="location_found" placeholder="例: 図書館2F、食堂" required>
+            <input type="text" name="location_found" required>
 
             <label>発見日 (Date Found)</label>
             <input type="date" name="date_found" required>
 
             <label>説明 <small>（公開情報 — 色、ブランド、状態など）</small></label>
-            <textarea name="description" placeholder="例: 黒いイヤホン、ケースに入っている" required></textarea>
+            <textarea name="description" required></textarea>
 
             <label>隠れた特徴 <small>（非公開 — 本人だけが知っている特徴）</small></label>
-            <textarea name="hidden_detail" placeholder="例: ケースの裏にシールが貼ってある、内側に名前が書いてある" required></textarea>
+            <textarea name="hidden_detail" required></textarea>
 
             <label>写真 <small>（任意、最大2MB）</small></label>
             <input type="file" name="photo" accept="image/jpeg,image/png,image/webp">

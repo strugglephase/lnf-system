@@ -81,7 +81,7 @@ require_once 'includes/admin-header.php';
 </div>
 
 <form method="GET" style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap;">
-    <input type="text" name="search" placeholder="Search..." value="<?= htmlspecialchars($search) ?>">
+    <input type="text" name="search" value="<?= htmlspecialchars($search) ?>">
     <select name="status">
         <option value="">All Status</option>
         <option value="unclaimed" <?= $status_filter==='unclaimed' ? 'selected':'' ?>>Unclaimed</option>
