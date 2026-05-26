@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $reset_link = "https://lnf.struggleage.com/reset-password.php?token=" . $reset_token;
             $subject    = "【落とし物システム】パスワードリセット";
-            $message    = "こんにちは、{$full_name}さん\n\n以下のリンクからパスワードをリセットしてください：\n\n{$reset_link}\n\nこのリンクは1時間有効です。\n\nこのメールに心当たりがない場合は無視してください。\n\n第一工科大学 落とし物システム";
+            $message    = "こんにちは、{$full_name}さん\n\n以下のリンクからパスワードをリセットしてください：\n\n{$reset_link}\n\nこのリンクは1時間有効です。\n\nこのメールに心当たりがない場合は無視してください。\n\n落とし物・忘れ物システム";
             sendMail($email, $subject, $message);
 
             $success = 'メールを送信しました。受信トレイを確認してください。';
@@ -61,8 +61,8 @@ require_once 'includes/header.php';
         登録したメールアドレスを入力してください。パスワードリセット用のリンクを送信します。
     </p>
     <form method="POST">
-        <label>大学メール (University Email)</label>
-        <input type="email" name="email" placeholder="25TE424@ueno.daiichi-koudai.ac.jp" required>
+        <label>Email</label>
+        <input type="email" name="email" placeholder="your-email.com" required>
         <button type="submit" style="width:100%;">リセットリンクを送信</button>
     </form>
     <?php endif; ?>

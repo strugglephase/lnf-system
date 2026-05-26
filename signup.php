@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (mysqli_stmt_execute($stmt3)) {
                     $verify_link = "https://lnf.struggleage.com/verify.php?token=" . $verify_token;
                     $subject     = "【落とし物システム】メール認証";
-                    $message     = "こんにちは、{$full_name}さん\n\n以下のリンクをクリックしてアカウントを認証してください：\n\n{$verify_link}\n\nこのメールに心当たりがない場合は無視してください。\n\n第一工科大学 落とし物システム";
+                    $message     = "こんにちは、{$full_name}さん\n\n以下のリンクをクリックしてアカウントを認証してください：\n\n{$verify_link}\n\nこのメールに心当たりがない場合は無視してください。\n\n落とし物・忘れ物システム";
                     sendMail($email, $subject, $message);
                     $success = '登録完了！メールを確認して認証リンクをクリックしてください。';
                 } else {
@@ -82,8 +82,8 @@ require_once 'includes/header.php';
         <label>氏名 (Full Name)</label>
         <input type="text" name="full_name" required>
 
-        <label>大学メール (University Email)</label>
-        <input type="email" name="email" placeholder="25TE424@ueno.daiichi-koudai.ac.jp" required>
+        <label>Email</label>
+        <input type="email" name="email" placeholder="your-email.com" required>
 
         <label>パスワード (Password)</label>
         <input type="password" name="password" required>

@@ -12,7 +12,7 @@ $total_users   = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM user
 
 <div style="text-align:center; padding:48px 20px 32px;">
     <h1 style="font-size:36px; margin-bottom:12px;">落とし物・忘れ物システム</h1>
-    <p style="font-size:16px; color:#555; margin-bottom:8px;">Lost & Found — Daiichi Institute of Technology, Tokyo</p>
+    <p style="font-size:16px; color:#555; margin-bottom:8px;">Lost & Found</p>
     <p style="color:#777; max-width:600px; margin:0 auto 32px;">
         学内で拾得物を見つけた方は報告してください。紛失した物を探している方は一覧をご確認ください。
     </p>
